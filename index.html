@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festival Arraial da Arena 2026 — Taboão da Serra</title>
+  <meta name="description" content="O maior arraial de Taboão da Serra. 3 fins de semana, 100 mil pessoas, line-up de peso. Julho e Agosto 2026 na Arena Multiuso.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bebas Neue"', 'sans-serif'],
+            sans: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --red:    #C9200E;
+      --gold:   #E8A820;
+      --bg:     #080004;
+      --bg2:    #0f0007;
+      --text:   #F2EDE6;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+
+    /* ── typography ── */
+    .font-display { font-family: 'Bebas Neue', sans-serif; }
+    .gold-text { color: var(--gold); }
+    h1, h2, h3 { text-wrap: balance; }
+
+    /* ── scroll reveal — animation triggered by .in class, never hides content by default ── */
+    .reveal.in {
+      animation: revealFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .reveal-left.in {
+      animation: revealFadeLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .reveal-right.in {
+      animation: revealFadeRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes revealFadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes revealFadeLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes revealFadeRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(232,168,32,.25), transparent);
+    }
+
+    /* ── hero ── */
+    .hero-bg {
+      background-image: url('fotos/arraial_na_arena_taboao_da_serra.jpg');
+      background-size: cover;
+      background-position: center 30%;
+    }
+    .hero-overlay {
+      background: linear-gradient(to bottom,
+        rgba(8,0,4,.30)  0%,
+        rgba(8,0,4,.55) 55%,
+        rgba(8,0,4,.99) 100%);
+    }
+
+    /* hero headline entrance — each line animates individually */
+    .hero-line {
+      display: block;
+      opacity: 0;
+      transform: translateY(50px);
+      animation: heroLineIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-line:nth-child(1) { animation-delay: 0.10s; }
+    .hero-line:nth-child(2) { animation-delay: 0.25s; }
+    .hero-line:nth-child(3) { animation-delay: 0.40s; }
+
+    @keyframes heroLineIn {
+      to { opacity: 1; transform: none; }
+    }
+
+    /* hero tagline + countdown fade in */
+    .hero-sub {
+      opacity: 0;
+      animation: heroSubIn 0.9s ease-out 0.55s forwards;
+    }
+    @keyframes heroSubIn {
+      to { opacity: 1; }
+    }
+
+    /* ── countdown ── */
+    .cd-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: .02em;
+    }
+
+    /* ── bandeirinhas ── */
+    .bandeirinhas { pointer-events: none; }
+
+    /* ── nav ── */
+    #nav {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: background .3s;
+    }
+
+    /* ── lineup tabs ── */
+    .tab-btn {
+      border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.5);
+      transition: all .2s;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+    .tab-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    /* ── artist card ── */
+    .artist-card {
+      background: linear-gradient(135deg, #1c0010, #270012);
+      border: 1px solid rgba(232,168,32,.12);
+      transition: transform .25s ease-out, border-color .25s, box-shadow .25s;
+    }
+    .artist-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(232,168,32,.4);
+      box-shadow: 0 16px 40px rgba(201,32,14,.18);
+    }
+    .artist-card.star {
+      background: linear-gradient(135deg, #2c0012, #3a001a);
+      border-color: rgba(232,168,32,.4);
+    }
+    .artist-photo {
+      background: repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 18px,
+          rgba(201,32,14,.04) 18px,
+          rgba(201,32,14,.04) 36px
+        ),
+        linear-gradient(135deg, #220013, #150009);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .artist-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .artist-photo-placeholder {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem;
+      color: rgba(232,168,32,.28);
+      text-align: center;
+      padding: 1rem;
+      letter-spacing: .06em;
+    }
+
+    /* ── gallery ── */
+    .gallery-wrap { overflow: hidden; }
+    .gallery-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .55s ease;
+      display: block;
+    }
+    .gallery-wrap:hover img { transform: scale(1.05); }
+
+    /* ── depoimentos ── */
+    .quote-card {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 1rem;
+      position: relative;
+      padding: 1.75rem 1.75rem 1.75rem 3.25rem;
+    }
+    .quote-card::before {
+      content: '\201C';
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5.5rem;
+      line-height: 1;
+      color: rgba(232, 168, 32, 0.13);
+      position: absolute;
+      top: 0.25rem;
+      left: 0.75rem;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ── camarote feature list (numbered) ── */
+    .feat-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .feat-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+    .feat-n {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.35rem;
+      color: var(--gold);
+      opacity: 0.65;
+      line-height: 1.5;
+      flex-shrink: 0;
+      min-width: 2rem;
+      text-align: right;
+    }
+
+    /* ── FAQ ── */
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+    .faq-body.open { max-height: 360px; }
+    .faq-icon { transition: transform .25s ease; }
+    .faq-icon.open { transform: rotate(45deg); }
+
+    /* ── CTA buttons ── */
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      transition: filter .2s, transform .15s ease-out;
+    }
+    .btn-primary:hover { filter: brightness(1.12); transform: translateY(-2px); }
+    .btn-primary:active { transform: none; }
+
+    .btn-ghost {
+      border: 1.5px solid rgba(255,255,255,.25);
+      color: #fff;
+      background: rgba(255,255,255,.06);
+      transition: background .2s, border-color .2s;
+      backdrop-filter: blur(8px);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
+
+    /* ── date cards ── */
+    .date-card {
+      border: 1px solid rgba(201,32,14,.3);
+      background: rgba(201,32,14,.05);
+    }
+    .date-card.featured {
+      border-color: rgba(232,168,32,.45);
+      background: rgba(232,168,32,.05);
+    }
+
+    /* ── reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      .hero-line, .hero-sub {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .reveal.in, .reveal-left.in, .reveal-right.in {
+        animation: none !important;
+      }
+      * {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAV
+═══════════════════════════════════════════ -->
+<nav id="nav" class="fixed top-0 inset-x-0 z-50 bg-black/50 border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+    <span class="font-display text-lg tracking-widest text-white whitespace-nowrap">
+      ARRAIAL DA ARENA <span class="gold-text">2026</span>
+    </span>
+
+    <div class="hidden md:flex items-center gap-7 text-sm text-white/60">
+      <a href="#lineup"          class="hover:text-white transition-colors">Line-Up</a>
+      <a href="#datas"           class="hover:text-white transition-colors">Datas</a>
+      <a href="#galeria"         class="hover:text-white transition-colors">Galeria</a>
+      <a href="#camarote"        class="hover:text-white transition-colors">Camarote</a>
+      <a href="#como-participar" class="hover:text-white transition-colors">Como Participar</a>
+    </div>
+
+    <a href="#camarote"
+       class="btn-primary font-semibold text-sm px-5 py-2.5 rounded-full flex-shrink-0">
+      Camarote →
+    </a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section id="hero" class="hero-bg relative min-h-screen flex flex-col justify-end pb-20 pt-28 overflow-hidden">
+
+  <div class="hero-overlay absolute inset-0"></div>
+
+  <!-- bandeirinhas -->
+  <div class="bandeirinhas absolute top-16 inset-x-0">
+    <svg width="100%" height="52" viewBox="0 0 1440 52" preserveAspectRatio="none"
+         xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <line x1="0" y1="6" x2="1440" y2="6" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>
+      <polygon points="0,6 24,6 12,52"    fill="#C9200E" opacity=".85"/>
+      <polygon points="24,6 48,6 36,52"   fill="#E8A820" opacity=".85"/>
+      <polygon points="48,6 72,6 60,52"   fill="#228B22" opacity=".85"/>
+      <polygon points="72,6 96,6 84,52"   fill="#1A4DB5" opacity=".85"/>
+      <polygon points="96,6 120,6 108,52"  fill="#C9200E" opacity=".85"/>
+      <polygon points="120,6 144,6 132,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="144,6 168,6 156,52" fill="#228B22" opacity=".85"/>
+      <polygon points="168,6 192,6 180,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="192,6 216,6 204,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="216,6 240,6 228,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="240,6 264,6 252,52" fill="#228B22" opacity=".85"/>
+      <polygon points="264,6 288,6 276,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="288,6 312,6 300,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="312,6 336,6 324,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="336,6 360,6 348,52" fill="#228B22" opacity=".85"/>
+      <polygon points="360,6 384,6 372,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="384,6 408,6 396,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="408,6 432,6 420,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="432,6 456,6 444,52" fill="#228B22" opacity=".85"/>
+      <polygon points="456,6 480,6 468,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="480,6 504,6 492,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="504,6 528,6 516,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="528,6 552,6 540,52" fill="#228B22" opacity=".85"/>
+      <polygon points="552,6 576,6 564,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="576,6 600,6 588,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="600,6 624,6 612,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="624,6 648,6 636,52" fill="#228B22" opacity=".85"/>
+      <polygon points="648,6 672,6 660,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="672,6 696,6 684,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="696,6 720,6 708,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="720,6 744,6 732,52" fill="#228B22" opacity=".85"/>
+      <polygon points="744,6 768,6 756,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="768,6 792,6 780,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="792,6 816,6 804,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="816,6 840,6 828,52" fill="#228B22" opacity=".85"/>
+      <polygon points="840,6 864,6 852,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="864,6 888,6 876,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="888,6 912,6 900,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="912,6 936,6 924,52" fill="#228B22" opacity=".85"/>
+      <polygon points="936,6 960,6 948,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="960,6 984,6 972,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="984,6 1008,6 996,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="1008,6 1032,6 1020,52" fill="#228B22" opacity=".85"/>
+      <polygon points="1032,6 1056,6 1044,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="1056,6 1080,6 1068,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="1080,6 1104,6 1092,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="1104,6 1128,6 1116,52" fill="#228B22" opacity=".85"/>
+      <polygon points="1128,6 1152,6 1140,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="1152,6 1176,6 1164,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="1176,6 1200,6 1188,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="1200,6 1224,6 1212,52" fill="#228B22" opacity=".85"/>
+      <polygon points="1224,6 1248,6 1236,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="1248,6 1272,6 1260,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="1272,6 1296,6 1284,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="1296,6 1320,6 1308,52" fill="#228B22" opacity=".85"/>
+      <polygon points="1320,6 1344,6 1332,52" fill="#1A4DB5" opacity=".85"/>
+      <polygon points="1344,6 1368,6 1356,52" fill="#C9200E" opacity=".85"/>
+      <polygon points="1368,6 1392,6 1380,52" fill="#E8A820" opacity=".85"/>
+      <polygon points="1392,6 1416,6 1404,52" fill="#228B22" opacity=".85"/>
+      <polygon points="1416,6 1440,6 1428,52" fill="#1A4DB5" opacity=".85"/>
+    </svg>
+  </div>
+
+  <!-- content -->
+  <div class="relative z-10 max-w-5xl mx-auto w-full px-5">
+
+    <p class="text-sm font-medium text-yellow-400/80 mb-5 tracking-wide">
+      Taboão da Serra &nbsp;·&nbsp; Julho &amp; Agosto 2026
+    </p>
+
+    <h1 class="font-display leading-none text-white mb-6"
+        style="font-size: clamp(3rem, 9vw, 6rem);">
+      <span class="hero-line">FESTIVAL</span>
+      <span class="hero-line" style="color: var(--gold);">ARRAIAL</span>
+      <span class="hero-line">DA ARENA</span>
+    </h1>
+
+    <div class="hero-sub">
+      <p class="text-white/70 text-base md:text-xl max-w-xl mb-10 leading-relaxed">
+        O maior arraial de Taboão da Serra. 3 fins de semana de música,
+        celebração e emoção na Arena Multiuso.
+      </p>
+
+      <!-- countdown -->
+      <div class="flex items-end gap-4 md:gap-8 mb-10">
+        <div class="text-center">
+          <div class="cd-num text-white" id="cd-days">--</div>
+          <div class="text-white/40 text-[10px] uppercase tracking-[.18em] mt-1">dias</div>
+        </div>
+        <div class="cd-num text-yellow-400/35 mb-2">:</div>
+        <div class="text-center">
+          <div class="cd-num text-white" id="cd-hours">--</div>
+          <div class="text-white/40 text-[10px] uppercase tracking-[.18em] mt-1">horas</div>
+        </div>
+        <div class="cd-num text-yellow-400/35 mb-2">:</div>
+        <div class="text-center">
+          <div class="cd-num text-white" id="cd-mins">--</div>
+          <div class="text-white/40 text-[10px] uppercase tracking-[.18em] mt-1">min</div>
+        </div>
+        <div class="cd-num text-yellow-400/35 mb-2">:</div>
+        <div class="text-center">
+          <div class="cd-num text-white" id="cd-secs">--</div>
+          <div class="text-white/40 text-[10px] uppercase tracking-[.18em] mt-1">seg</div>
+        </div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#lineup" class="btn-ghost font-semibold px-8 py-4 rounded-full text-base inline-block text-center">
+          Ver Programação ↓
+        </a>
+        <a href="#camarote" class="btn-primary font-bold px-8 py-4 rounded-full text-base inline-block text-center shadow-lg shadow-red-900/40">
+          Camarote Open Bar →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- scroll cue -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce" aria-hidden="true">
+    <svg class="w-5 h-5 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     NÚMEROS — layout assimétrico
+═══════════════════════════════════════════ -->
+<section class="py-20 md:py-28" style="background: var(--bg2);">
+  <div class="max-w-5xl mx-auto px-5">
+
+    <div class="flex flex-col md:flex-row gap-12 md:gap-0 reveal">
+
+      <!-- número principal -->
+      <div class="md:flex-[3] md:border-r md:border-white/8 md:pr-16">
+        <div class="font-display gold-text"
+             style="font-size: clamp(4.5rem, 13vw, 8rem); line-height: 1;"
+             data-count="100000">100.000</div>
+        <div class="text-white/40 text-sm md:text-base mt-3 tracking-wide">
+          pessoas esperadas por edição
+        </div>
+      </div>
+
+      <!-- números secundários -->
+      <div class="md:flex-[2] md:pl-16 flex flex-row md:flex-col gap-10 md:gap-0">
+        <div class="md:pb-10 md:border-b md:border-white/8">
+          <div class="font-display gold-text"
+               style="font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1;"
+               data-count="12">12</div>
+          <div class="text-white/40 text-sm mt-2 tracking-wide">noites de show</div>
+        </div>
+        <div class="md:pt-10">
+          <div class="font-display gold-text"
+               style="font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1;"
+               data-count="1">1</div>
+          <div class="text-white/40 text-sm mt-2 tracking-wide">mega arena</div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="text-white/18 text-xs mt-12 tracking-wider reveal">
+      Arena Multiuso de Taboão da Serra &nbsp;·&nbsp; Estrutura de festival internacional
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     LINE-UP
+═══════════════════════════════════════════ -->
+<section id="lineup" class="py-20 md:py-28" style="background: var(--bg);">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <div class="text-center mb-14 reveal">
+      <h2 class="font-display text-white" style="font-size: clamp(3rem, 10vw, 7rem);">LINE-UP</h2>
+    </div>
+
+    <!-- tabs -->
+    <div class="flex justify-center gap-3 mb-10 flex-wrap reveal">
+      <button onclick="switchTab(0)" id="tab-0"
+              class="tab-btn active font-semibold px-6 py-3 rounded-full text-sm">
+        16–19 Jul
+      </button>
+      <button onclick="switchTab(1)" id="tab-1"
+              class="tab-btn font-semibold px-6 py-3 rounded-full text-sm">
+        23–26 Jul
+      </button>
+      <button onclick="switchTab(2)" id="tab-2"
+              class="tab-btn font-semibold px-6 py-3 rounded-full text-sm">
+        30 Jul – 2 Ago
+      </button>
+    </div>
+
+    <!-- ── SEMANA 1 ── -->
+    <div id="panel-0" class="tab-panel">
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <!-- SUBSTITUIR: <img src="fotos-artistas/kaique-e-felipe.jpg" alt="Kaique e Felipe"> -->
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              KAIQUE E FELIPE
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Kaique e Felipe</p>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              DANILO E DAVI
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Danilo e Davi</p>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              CAROL VILA
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Carol Vila</p>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              GRUPO NÉ SEGREDO
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Grupo Né Segredo</p>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              SILVANO SALLES
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Silvano Salles</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SEMANA 2 ── -->
+    <div id="panel-1" class="tab-panel hidden">
+      <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4">
+
+        <!-- grande atração — 2 colunas, layout distinto -->
+        <div class="artist-card star rounded-2xl p-6 col-span-2 flex flex-col md:flex-row gap-6 items-center">
+          <div class="artist-photo rounded-xl flex-shrink-0 w-full md:w-44"
+               style="aspect-ratio:1;">
+            <div class="artist-photo-placeholder w-full h-full flex items-center justify-center"
+                 style="color:rgba(232,168,32,.5); font-size: 1.25rem;">
+              MARCOS E BELUTTI
+            </div>
+          </div>
+          <div>
+            <span class="inline-block text-[10px] font-bold tracking-widest uppercase text-yellow-400
+                         border border-yellow-400/40 px-3 py-1 rounded-full mb-3">
+              Grande Atração
+            </span>
+            <h3 class="font-display text-white leading-none mb-2"
+                style="font-size: clamp(2rem, 5vw, 3.5rem);">Marcos e Belutti</h3>
+            <p class="text-white/40 text-sm">A noite mais esperada do festival.</p>
+          </div>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              ZÉ HENRIQUE E GABRIEL
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Zé Henrique e Gabriel</p>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              FILHO DO PISEIRO
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Filho do Piseiro</p>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4 col-span-2 md:col-span-1">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              TOQUE DEZ
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Toque Dez</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SEMANA 3 ── -->
+    <div id="panel-2" class="tab-panel hidden">
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              VOU PRO SERENO &amp; CASA NOSSA
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center leading-snug">Vou Pro Sereno<br><span class="text-white/40 text-xs">Casa Nossa</span></p>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              PAGODE DOS MENINOS
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Pagode dos Meninos</p>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              JU MARQUES &amp; GICA
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center leading-snug">Ju Marques<br><span class="text-white/40 text-xs">Gica</span></p>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              BILLY SP
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Billy SP</p>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              TUTA GUDES
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Tuta Gudes</p>
+        </div>
+
+        <div class="artist-card rounded-2xl p-4">
+          <div class="artist-photo rounded-xl mb-3">
+            <div class="artist-photo-placeholder w-full aspect-square flex items-center justify-center">
+              MANU BATIDÃO
+            </div>
+          </div>
+          <p class="font-semibold text-white text-sm text-center">Manu Batidão</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     DATAS & HORÁRIOS
+═══════════════════════════════════════════ -->
+<section id="datas" class="py-20 md:py-28" style="background: var(--bg2);">
+  <div class="max-w-5xl mx-auto px-5">
+
+    <div class="text-center mb-14 reveal">
+      <h2 class="font-display text-white" style="font-size: clamp(2.8rem, 9vw, 6.5rem);">
+        DATAS &amp; HORÁRIOS
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <div class="date-card rounded-2xl p-7 reveal">
+        <p class="text-yellow-400/60 text-[10px] font-bold tracking-widest uppercase mb-3">1º Fim de Semana</p>
+        <div class="font-display text-white mb-1" style="font-size:2.4rem;">16 — 19</div>
+        <div class="text-white/40 text-sm mb-6">Julho de 2026</div>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between text-white/55">
+            <span>Qui &amp; Sex</span>
+            <span class="text-white font-medium">18h → 00h/02h</span>
+          </div>
+          <div class="flex justify-between text-white/55">
+            <span>Sáb &amp; Dom</span>
+            <span class="text-white font-medium">16h → 00h/02h</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="date-card featured rounded-2xl p-7 relative reveal">
+        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2
+                     bg-yellow-400 text-black text-[10px] font-bold tracking-widest uppercase
+                     px-4 py-1.5 rounded-full whitespace-nowrap">
+          Grande Atração
+        </span>
+        <p class="text-yellow-400/60 text-[10px] font-bold tracking-widest uppercase mb-3">2º Fim de Semana</p>
+        <div class="font-display text-white mb-1" style="font-size:2.4rem;">23 — 26</div>
+        <div class="text-white/40 text-sm mb-6">Julho de 2026</div>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between text-white/55">
+            <span>Qui &amp; Sex</span>
+            <span class="text-white font-medium">18h → 00h/02h</span>
+          </div>
+          <div class="flex justify-between text-white/55">
+            <span>Sáb &amp; Dom</span>
+            <span class="text-white font-medium">16h → 00h/02h</span>
+          </div>
+        </div>
+        <div class="mt-5 pt-5 border-t border-yellow-400/20 text-yellow-400 text-xs font-semibold">
+          ⭐ Marcos e Belutti
+        </div>
+      </div>
+
+      <div class="date-card rounded-2xl p-7 reveal">
+        <p class="text-yellow-400/60 text-[10px] font-bold tracking-widest uppercase mb-3">3º Fim de Semana</p>
+        <div class="font-display text-white mb-1" style="font-size:2.2rem; line-height:1.1">30 Jul<br>— 2 Ago</div>
+        <div class="text-white/40 text-sm mb-6">Julho &amp; Agosto 2026</div>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between text-white/55">
+            <span>Qui &amp; Sex</span>
+            <span class="text-white font-medium">18h → 00h/02h</span>
+          </div>
+          <div class="flex justify-between text-white/55">
+            <span>Sáb &amp; Dom</span>
+            <span class="text-white font-medium">16h → 00h/02h</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     GALERIA
+═══════════════════════════════════════════ -->
+<section id="galeria" class="py-20 md:py-28" style="background: var(--bg);">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <div class="text-center mb-14 reveal">
+      <h2 class="font-display text-white mb-3" style="font-size: clamp(2.8rem, 9vw, 6.5rem);">
+        COMO FOI
+      </h2>
+      <p class="text-white/35 text-sm">Em 2025, Taboão parou. Em 2026, será maior.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+      <div class="gallery-wrap rounded-2xl col-span-2 md:col-span-2 reveal-left"
+           style="height: clamp(180px, 35vw, 420px);">
+        <img src="fotos/arraial_na_arena_taboao_da_serra.jpg"
+             alt="Arena lotada na edição anterior" loading="lazy">
+      </div>
+      <div class="gallery-wrap rounded-2xl reveal-right" style="height: clamp(180px, 35vw, 420px);">
+        <img src="fotos/Quentao-do-Taboao_PMTS.jpg"
+             alt="Vista aérea da arena" loading="lazy" style="object-position: center top;">
+      </div>
+      <div class="gallery-wrap rounded-2xl col-span-2 md:col-span-3 reveal"
+           style="height: clamp(160px, 28vw, 340px);">
+        <img src="fotos/quentao_taboao_2018_preparativos.jpg"
+             alt="Evento com decoração de festa junina" loading="lazy">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     DEPOIMENTOS
+═══════════════════════════════════════════ -->
+<section class="py-20 md:py-28" style="background: var(--bg2);">
+  <div class="max-w-5xl mx-auto px-5">
+
+    <div class="text-center mb-14 reveal">
+      <h2 class="font-display text-white" style="font-size: clamp(2.5rem, 8vw, 5.5rem);">
+        QUEM ESTEVE LÁ
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+
+      <div class="quote-card reveal-left">
+        <p class="text-white/80 text-lg leading-relaxed mb-5">
+          "O Taboão tava faltando isso... a gestão tá bem melhor!"
+        </p>
+        <p class="text-yellow-400/45 text-xs tracking-wider">— Morador de Taboão da Serra</p>
+      </div>
+
+      <div class="quote-card reveal-right">
+        <p class="text-white/80 text-lg leading-relaxed mb-5">
+          "Maravilhoso... excelente, sem palavras para explicar."
+        </p>
+        <p class="text-yellow-400/45 text-xs tracking-wider">— Frequentador da edição anterior</p>
+      </div>
+
+      <div class="quote-card reveal-left">
+        <p class="text-white/80 text-lg leading-relaxed mb-5">
+          "Espetacular... um espaço bem legal, tô adorando."
+        </p>
+        <p class="text-yellow-400/45 text-xs tracking-wider">— Frequentador da edição anterior</p>
+      </div>
+
+      <div class="quote-card reveal-right">
+        <p class="text-white/80 text-lg leading-relaxed mb-5">
+          "Fazia tempo que a gente via que aqui ficou abandonado e agora tá muito melhor... nota 10, maravilhoso, espetacular."
+        </p>
+        <p class="text-yellow-400/45 text-xs tracking-wider">— TV Taboão em Foco</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     CAMAROTE
+═══════════════════════════════════════════ -->
+<section id="camarote" class="py-20 md:py-28" style="background: var(--bg);">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <div class="text-center mb-14 reveal">
+      <!-- badge com informação real, não eyebrow genérico -->
+      <div class="inline-flex gap-2 mb-5 flex-wrap justify-center">
+        <span class="inline-block bg-red-900/40 border border-red-700/40 text-red-300 text-[11px] font-semibold tracking-wider px-4 py-1.5 rounded-full">
+          Open Bar
+        </span>
+        <span class="inline-block bg-yellow-900/30 border border-yellow-700/30 text-yellow-300 text-[11px] font-semibold tracking-wider px-4 py-1.5 rounded-full">
+          500 pessoas / noite
+        </span>
+        <span class="inline-block bg-white/5 border border-white/10 text-white/60 text-[11px] font-semibold tracking-wider px-4 py-1.5 rounded-full">
+          Arquibancada Monumental
+        </span>
+      </div>
+      <h2 class="font-display text-white" style="font-size: clamp(2.8rem, 10vw, 7rem);">
+        CAMAROTE <span class="gold-text">OPEN BAR</span>
+      </h2>
+      <p class="text-white/40 mt-4 max-w-xl mx-auto text-sm leading-relaxed">
+        O melhor lugar do evento. Visão privilegiada, chopp gelado e uma experiência VIP
+        que você vai querer repetir toda semana.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+      <!-- render da arena -->
+      <div class="reveal-left">
+        <div class="rounded-2xl overflow-hidden border border-yellow-400/15">
+          <!-- SUBSTITUIR quando render definitivo chegar -->
+          <img src="human-output/image/festa-junina-20260616-182239/mega-estrutura-render.png"
+               alt="Planta da arena com posição do camarote"
+               class="w-full block">
+        </div>
+        <p class="text-white/25 text-xs text-center mt-3 tracking-wider">
+          Camarote · Arquibancada Monumental · Vista frontal do palco principal
+        </p>
+      </div>
+
+      <!-- features numerados + CTA -->
+      <div class="reveal-right">
+        <div class="feat-list mb-9">
+
+          <div class="feat-item">
+            <span class="feat-n">01</span>
+            <div>
+              <h3 class="text-white font-semibold mb-0.5">Open Bar de Chopp Gelado</h3>
+              <p class="text-white/40 text-sm">Chopp fluindo durante todos os shows, sem limite e sem fila.</p>
+            </div>
+          </div>
+
+          <div class="feat-item">
+            <span class="feat-n">02</span>
+            <div>
+              <h3 class="text-white font-semibold mb-0.5">500 VIPs por Noite</h3>
+              <p class="text-white/40 text-sm">Ambiente exclusivo, capacidade controlada para máximo conforto.</p>
+            </div>
+          </div>
+
+          <div class="feat-item">
+            <span class="feat-n">03</span>
+            <div>
+              <h3 class="text-white font-semibold mb-0.5">Vista Frontal Privilegiada</h3>
+              <p class="text-white/40 text-sm">Arquibancada monumental com linha de visão desobstruída do palco.</p>
+            </div>
+          </div>
+
+          <div class="feat-item">
+            <span class="feat-n">04</span>
+            <div>
+              <h3 class="text-white font-semibold mb-0.5">Acesso VIP Exclusivo</h3>
+              <p class="text-white/40 text-sm">Entrada e fluxo separados — sem filas, sem contato com o público geral.</p>
+            </div>
+          </div>
+
+          <div class="feat-item">
+            <span class="feat-n">05</span>
+            <div>
+              <h3 class="text-white font-semibold mb-0.5">Válido para Qualquer Noite</h3>
+              <p class="text-white/40 text-sm">Escolha a data na compra. Pode adquirir para vários shows.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CTA -->
+        <!-- ATUALIZAR href quando link da Ingresse estiver disponível -->
+        <a href="#"
+           id="ingresse-btn"
+           class="btn-primary block w-full text-center font-bold py-4 px-8 rounded-full text-base shadow-xl shadow-red-900/30">
+          Comprar Camarote →
+        </a>
+        <p class="text-white/22 text-xs text-center mt-3">Você será redirecionado para a Ingresse</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     COMO PARTICIPAR
+═══════════════════════════════════════════ -->
+<section id="como-participar" class="py-20 md:py-28" style="background: var(--bg2);">
+  <div class="max-w-4xl mx-auto px-5 text-center">
+
+    <div class="reveal mb-14">
+      <h2 class="font-display text-white" style="font-size: clamp(2.8rem, 9vw, 6.5rem);">
+        COMO PARTICIPAR
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- pista geral -->
+      <div class="reveal-left border border-white/8 rounded-2xl p-9 bg-white/[.02]">
+        <div class="mb-5">
+          <svg class="w-10 h-10 mx-auto text-yellow-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 3c0 0-5 3-5 9s5 9 5 9 5-3 5-9-5-9-5-9z
+                 M9 9h.01M12 7h.01M15 9h.01M9 12h.01M12 10h.01
+                 M15 12h.01M9 15h.01M12 13h.01M15 15h.01"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-3xl text-white mb-3">PISTA GERAL</h3>
+        <p class="text-white/55 text-sm leading-relaxed">
+          Leve <strong class="text-white font-semibold">1 kg de alimento</strong> não perecível na entrada.
+          O festival é de todos e para todos de Taboão.
+        </p>
+        <div class="mt-7 pt-6 border-t border-white/8 text-yellow-400 text-sm font-semibold">
+          Gratuito · 1 kg de alimento
+        </div>
+      </div>
+
+      <!-- camarote VIP -->
+      <div class="reveal-right rounded-2xl p-9"
+           style="background: rgba(201,32,14,.07); border: 1px solid rgba(201,32,14,.3);">
+        <div class="mb-5">
+          <svg class="w-10 h-10 mx-auto text-red-400" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 3h6l1 7a4 4 0 01-8 0L9 3zM12 14v5M8 21h8"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-3xl text-white mb-3">CAMAROTE VIP</h3>
+        <p class="text-white/55 text-sm leading-relaxed">
+          Compre online e curta o festival no nível máximo.
+          <strong class="text-white font-semibold">Open bar, área exclusiva</strong> e a melhor
+          vista do palco — noite após noite.
+        </p>
+        <div class="mt-7 pt-6 border-t border-red-900/30">
+          <a href="#camarote"
+             class="btn-primary inline-block font-bold px-7 py-3.5 rounded-full text-sm">
+            Garantir meu lugar →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     LOCALIZAÇÃO
+═══════════════════════════════════════════ -->
+<section id="localizacao" class="py-20 md:py-28" style="background: var(--bg);">
+  <div class="max-w-5xl mx-auto px-5">
+
+    <div class="text-center mb-14 reveal">
+      <h2 class="font-display text-white" style="font-size: clamp(2.8rem, 9vw, 6.5rem);">LOCALIZAÇÃO</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+
+      <div class="space-y-4 reveal-left">
+        <div class="border border-white/8 rounded-xl p-5 bg-white/[.02]">
+          <p class="text-yellow-400/60 text-[10px] uppercase tracking-widest mb-1.5">Local</p>
+          <p class="text-white font-semibold">Arena Multiuso de Taboão da Serra</p>
+        </div>
+        <div class="border border-white/8 rounded-xl p-5 bg-white/[.02]">
+          <p class="text-yellow-400/60 text-[10px] uppercase tracking-widest mb-1.5">Cidade</p>
+          <p class="text-white font-semibold">Taboão da Serra, SP</p>
+        </div>
+        <div class="border border-white/8 rounded-xl p-5 bg-white/[.02]">
+          <p class="text-yellow-400/60 text-[10px] uppercase tracking-widest mb-1.5">Período</p>
+          <p class="text-white font-semibold">Julho — Agosto 2026</p>
+          <p class="text-white/40 text-sm mt-0.5">3 fins de semana · 12 noites</p>
+        </div>
+      </div>
+
+      <div class="reveal-right rounded-2xl overflow-hidden border border-white/8" style="height:320px;">
+        <iframe
+          title="Localização da Arena Multiuso de Taboão da Serra"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14628.1!2d-46.7540!3d-23.6050!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5039be1a7ccd%3A0x8a5f9a28ee98f690!2sArena%20Multiuso%20de%20Tabo%C3%A3o%20da%20Serra!5e0!3m2!1spt-BR!2sbr!4v1718500000000!5m2!1spt-BR!2sbr"
+          width="100%" height="100%"
+          style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<!-- ═══════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════ -->
+<section id="faq" class="py-20 md:py-28" style="background: var(--bg2);">
+  <div class="max-w-3xl mx-auto px-5">
+
+    <div class="text-center mb-14 reveal">
+      <h2 class="font-display text-white" style="font-size: clamp(2.5rem, 8vw, 5.5rem);">
+        PERGUNTAS FREQUENTES
+      </h2>
+    </div>
+
+    <div class="space-y-2 reveal">
+
+      <div class="faq-item border border-white/8 rounded-xl overflow-hidden bg-white/[.015]">
+        <button onclick="toggleFaq(this)"
+                class="w-full text-left p-5 flex justify-between items-center gap-4
+                       hover:bg-white/[.025] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400/50">
+          <span class="text-white font-medium text-sm">Como funciona a entrada geral?</span>
+          <svg class="faq-icon w-5 h-5 text-yellow-400/70 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+        </button>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-white/50 text-sm leading-relaxed">
+            A entrada para a pista geral é gratuita mediante doação de 1 kg de alimento não perecível.
+            Os alimentos arrecadados serão destinados a famílias em situação de vulnerabilidade em Taboão da Serra.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-white/8 rounded-xl overflow-hidden bg-white/[.015]">
+        <button onclick="toggleFaq(this)"
+                class="w-full text-left p-5 flex justify-between items-center gap-4
+                       hover:bg-white/[.025] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400/50">
+          <span class="text-white font-medium text-sm">O que inclui o Camarote Open Bar?</span>
+          <svg class="faq-icon w-5 h-5 text-yellow-400/70 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+        </button>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-white/50 text-sm leading-relaxed">
+            O Camarote inclui acesso à área VIP exclusiva na Arquibancada Monumental,
+            open bar de chopp durante todos os shows, fluxo de entrada exclusivo sem filas
+            e a melhor linha de visão do palco principal.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-white/8 rounded-xl overflow-hidden bg-white/[.015]">
+        <button onclick="toggleFaq(this)"
+                class="w-full text-left p-5 flex justify-between items-center gap-4
+                       hover:bg-white/[.025] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400/50">
+          <span class="text-white font-medium text-sm">O camarote é por noite ou para o evento todo?</span>
+          <svg class="faq-icon w-5 h-5 text-yellow-400/70 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+        </button>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-white/50 text-sm leading-relaxed">
+            O ingresso do camarote é por noite, válido para a data escolhida na compra.
+            Você pode adquirir ingressos para quantas noites quiser diretamente na plataforma Ingresse.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-white/8 rounded-xl overflow-hidden bg-white/[.015]">
+        <button onclick="toggleFaq(this)"
+                class="w-full text-left p-5 flex justify-between items-center gap-4
+                       hover:bg-white/[.025] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400/50">
+          <span class="text-white font-medium text-sm">Crianças podem entrar?</span>
+          <svg class="faq-icon w-5 h-5 text-yellow-400/70 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+        </button>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-white/50 text-sm leading-relaxed">
+            Sim! O festival é aberto para toda a família. Verifique a classificação etária
+            de cada noite na plataforma de ingressos para mais detalhes.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item border border-white/8 rounded-xl overflow-hidden bg-white/[.015]">
+        <button onclick="toggleFaq(this)"
+                class="w-full text-left p-5 flex justify-between items-center gap-4
+                       hover:bg-white/[.025] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400/50">
+          <span class="text-white font-medium text-sm">Tem estacionamento no local?</span>
+          <svg class="faq-icon w-5 h-5 text-yellow-400/70 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+        </button>
+        <div class="faq-body">
+          <p class="px-5 pb-5 text-white/50 text-sm leading-relaxed">
+            Informações sobre estacionamento e transporte serão divulgadas em breve.
+            Acompanhe nossas redes sociais para não perder nenhuma novidade.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="border-t border-white/5 py-14" style="background: #050003;">
+  <div class="max-w-5xl mx-auto px-5 text-center">
+    <div class="font-display text-3xl text-white mb-2 tracking-widest">ARRAIAL DA ARENA 2026</div>
+    <p class="text-white/22 text-xs mb-8">O maior arraial de Taboão da Serra</p>
+
+    <div class="flex justify-center flex-wrap gap-x-8 gap-y-2 text-white/30 text-sm mb-10">
+      <a href="#lineup"          class="hover:text-white transition-colors">Line-Up</a>
+      <a href="#datas"           class="hover:text-white transition-colors">Datas</a>
+      <a href="#galeria"         class="hover:text-white transition-colors">Galeria</a>
+      <a href="#camarote"        class="hover:text-white transition-colors">Camarote</a>
+      <a href="#como-participar" class="hover:text-white transition-colors">Como Participar</a>
+      <a href="#faq"             class="hover:text-white transition-colors">FAQ</a>
+    </div>
+
+    <a href="#camarote"
+       class="btn-primary inline-block font-bold px-8 py-4 rounded-full text-sm mb-10">
+      Garantir Camarote →
+    </a>
+
+    <p class="text-white/12 text-xs">
+      © 2026 Festival Arraial da Arena &nbsp;·&nbsp; Taboão da Serra, SP
+    </p>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════ -->
+<script>
+  const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ── COUNTDOWN ──────────────────────────────
+  function tick() {
+    const target = new Date('2026-07-16T18:00:00-03:00').getTime();
+    const diff   = target - Date.now();
+    if (diff <= 0) return;
+
+    const d = Math.floor(diff / 864e5);
+    const h = Math.floor((diff % 864e5) / 36e5);
+    const m = Math.floor((diff % 36e5) / 6e4);
+    const s = Math.floor((diff % 6e4) / 1e3);
+
+    document.getElementById('cd-days').textContent  = String(d);
+    document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('cd-mins').textContent  = String(m).padStart(2, '0');
+    document.getElementById('cd-secs').textContent  = String(s).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+
+  // ── LINE-UP TABS ───────────────────────────
+  function switchTab(idx) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + idx).classList.remove('hidden');
+    document.getElementById('tab-'   + idx).classList.add('active');
+  }
+
+
+  // ── FAQ ACCORDION ──────────────────────────
+  function toggleFaq(btn) {
+    const body   = btn.nextElementSibling;
+    const icon   = btn.querySelector('.faq-icon');
+    const isOpen = body.classList.contains('open');
+
+    document.querySelectorAll('.faq-body').forEach(b => b.classList.remove('open'));
+    document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('open'));
+
+    if (!isOpen) {
+      body.classList.add('open');
+      icon.classList.add('open');
+    }
+  }
+
+
+  // ── NUMBER COUNT-UP ───────────────────────
+  function countUp(el, target) {
+    const isLarge = target >= 1000;
+    const duration = 1500;
+    const startTime = performance.now();
+
+    function update(now) {
+      const elapsed  = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased    = 1 - Math.pow(1 - progress, 3);
+      const value    = Math.floor(eased * target);
+      el.textContent = isLarge ? value.toLocaleString('pt-BR') : String(value);
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = isLarge ? target.toLocaleString('pt-BR') : String(target);
+    }
+    requestAnimationFrame(update);
+  }
+
+
+  // ── SCROLL REVEAL ──────────────────────────
+  // Content is visible by default; .in class triggers entrance animation via @keyframes
+  const countEls = new Set();
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+
+      e.target.classList.add('in');
+
+      // Count-up for any [data-count] descendants
+      e.target.querySelectorAll('[data-count]').forEach(num => {
+        if (countEls.has(num)) return;
+        countEls.add(num);
+        if (motionOK) countUp(num, parseInt(num.dataset.count, 10));
+      });
+
+      observer.unobserve(e.target);
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Without motion: show correct final values immediately
+  if (!motionOK) {
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const t = parseInt(el.dataset.count, 10);
+      el.textContent = t >= 1000 ? t.toLocaleString('pt-BR') : String(t);
+    });
+  }
+
+
+  // ── NAV BACKGROUND ─────────────────────────
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(8,0,4,.96)'
+      : 'rgba(0,0,0,.50)';
+  }, { passive: true });
+</script>
+
+</body>
+</html>
